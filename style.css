@@ -1,4 +1,5 @@
 
+/* GENERAL SETTINGS */
 * {
   margin: 0;
   padding: 0;
@@ -12,6 +13,7 @@ body {
   color: #222;
 }
 
+/* HEADER */
 header {
   background: #101d20;
   color: white;
@@ -45,6 +47,7 @@ nav a {
   color: white;
   text-decoration: none;
   font-size: 14px;
+  transition: 0.3s;
 }
 
 nav a:hover {
@@ -57,8 +60,10 @@ nav a:hover {
   color: white;
   border: none;
   font-size: 25px;
+  cursor: pointer;
 }
 
+/* HOME SECTION */
 .hero {
   min-height: 600px;
   background: linear-gradient(120deg, #087b5d, #10b981);
@@ -107,6 +112,7 @@ nav a:hover {
   border-radius: 6px;
   text-decoration: none;
   font-weight: bold;
+  transition: 0.3s;
 }
 
 .btn:hover {
@@ -124,9 +130,11 @@ nav a:hover {
   box-shadow: 0 15px 40px #003b2d55;
 }
 
+/* GENERAL SECTIONS */
 .section {
   padding: 80px 10%;
   text-align: center;
+  scroll-margin-top: 75px;
 }
 
 .section h2 {
@@ -146,6 +154,7 @@ nav a:hover {
   color: white;
 }
 
+/* SKILLS AND PROJECT CARDS */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -159,6 +168,12 @@ nav a:hover {
   color: #222;
   border-radius: 10px;
   box-shadow: 0 5px 20px #00000012;
+  transition: 0.3s;
+}
+
+.card:hover,
+.education-card:hover {
+  transform: translateY(-5px);
 }
 
 .card h3,
@@ -178,15 +193,153 @@ nav a:hover {
   margin: 15px auto;
 }
 
+/* ACHIEVEMENTS SECTION */
+.achievement-intro {
+  max-width: 750px;
+  margin: 0 auto 35px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.achievement-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.achievement-card {
+  background: white;
+  color: #222;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #e0e7e4;
+  box-shadow: 0 5px 20px #00000012;
+  transition: 0.3s;
+}
+
+.achievement-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #00000020;
+}
+
+.achievement-card img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  padding: 12px;
+  background: #f0f4f2;
+}
+
+.achievement-info {
+  padding: 22px;
+  text-align: left;
+}
+
+.achievement-info h3 {
+  color: #087b5d;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.achievement-info p {
+  color: #666;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* CONTACT SECTION */
+.contact-form-container {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  color: #222;
+  border-radius: 20px;
+  border: 1px solid #dce5e0;
+  box-shadow: 0 10px 35px #00000018;
+  text-align: left;
+}
+
+.contact-description {
+  color: #687386;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#contactForm label {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #222;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d5dbe5;
+  border-radius: 12px;
+  background: #f1f4f2;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px #10b98120;
+}
+
+#contactForm textarea {
+  resize: vertical;
+}
+
+#contactForm button {
+  margin-top: 20px;
+  padding: 16px;
+  background: #087b5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#contactForm button:hover {
+  background: #065c46;
+}
+
 .contact-info {
   line-height: 2.5;
+  margin-top: 30px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  overflow-wrap: anywhere;
 }
 
 .contact-info a {
-  color: #10b981;
+  color: #087b5d;
   text-decoration: none;
 }
 
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
 footer {
   background: #080f12;
   color: white;
@@ -194,7 +347,9 @@ footer {
   padding: 25px;
 }
 
+/* MOBILE RESPONSIVE */
 @media (max-width: 768px) {
+
   header {
     padding: 18px 6%;
   }
@@ -237,7 +392,38 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .achievement-container {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-card img {
+    height: 250px;
+  }
+
   .section {
     padding: 60px 7%;
+  }
+
+  .section h2 {
+    font-size: 29px;
+  }
+
+  .contact-form-container {
+    padding: 25px;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 400px) {
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .achievement-card img {
+    height: 210px;
   }
 }
